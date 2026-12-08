@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dashboard-financeiro-excel"
+version = "0.1.0"
+description = "Gera a planilha de controle financeiro (lançamentos, fluxo de caixa e dashboard) que funciona só com Excel."
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "scripts"]

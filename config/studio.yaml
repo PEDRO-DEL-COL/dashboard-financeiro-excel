@@ -1,0 +1,22 @@
+# Configuração do negócio fictício (Studio Bem Estar). Copie e adapte para outro cliente.
+empresa: Studio Bem Estar
+cor_principal: "1F6F6B"        # RRGGBB (sem #)
+saldo_inicial: 15000.00        # saldo no início do ano de referência (versão DEMO)
+categorias_receita:
+  - Mensalidades
+  - Aulas avulsas
+  - Venda de produtos
+categorias_despesa:
+  - Aluguel
+  - Salários
+  - Energia
+  - Água
+  - Internet
+  - Marketing
+  - Manutenção
+  - Impostos
+  - Outros
+contas:
+  - Conta corrente
+  - Caixa
+  - Cartão
