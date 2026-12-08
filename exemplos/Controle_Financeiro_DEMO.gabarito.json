@@ -1,0 +1,250 @@
+{
+  "hoje": "2026-12-08",
+  "meses": {
+    "1": {
+      "receitas": 0,
+      "despesas": 0,
+      "resultado": 0,
+      "saldo_acumulado": 15000.0,
+      "receitas_previstas": 0,
+      "despesas_previstas": 0,
+      "saldo_previsto": 15000.0,
+      "despesas_por_categoria": {
+        "Aluguel": 0,
+        "Salários": 0,
+        "Internet": 0,
+        "Marketing": 0,
+        "Energia": 0,
+        "Água": 0,
+        "Impostos": 0,
+        "Outros": 0,
+        "Manutenção": 0
+      }
+    },
+    "2": {
+      "receitas": 0,
+      "despesas": 0,
+      "resultado": 0,
+      "saldo_acumulado": 15000.0,
+      "receitas_previstas": 0,
+      "despesas_previstas": 0,
+      "saldo_previsto": 15000.0,
+      "despesas_por_categoria": {
+        "Aluguel": 0,
+        "Salários": 0,
+        "Internet": 0,
+        "Marketing": 0,
+        "Energia": 0,
+        "Água": 0,
+        "Impostos": 0,
+        "Outros": 0,
+        "Manutenção": 0
+      }
+    },
+    "3": {
+      "receitas": 0,
+      "despesas": 0,
+      "resultado": 0,
+      "saldo_acumulado": 15000.0,
+      "receitas_previstas": 0,
+      "despesas_previstas": 0,
+      "saldo_previsto": 15000.0,
+      "despesas_por_categoria": {
+        "Aluguel": 0,
+        "Salários": 0,
+        "Internet": 0,
+        "Marketing": 0,
+        "Energia": 0,
+        "Água": 0,
+        "Impostos": 0,
+        "Outros": 0,
+        "Manutenção": 0
+      }
+    },
+    "4": {
+      "receitas": 0,
+      "despesas": 0,
+      "resultado": 0,
+      "saldo_acumulado": 15000.0,
+      "receitas_previstas": 0,
+      "despesas_previstas": 0,
+      "saldo_previsto": 15000.0,
+      "despesas_por_categoria": {
+        "Aluguel": 0,
+        "Salários": 0,
+        "Internet": 0,
+        "Marketing": 0,
+        "Energia": 0,
+        "Água": 0,
+        "Impostos": 0,
+        "Outros": 0,
+        "Manutenção": 0
+      }
+    },
+    "5": {
+      "receitas": 0,
+      "despesas": 0,
+      "resultado": 0,
+      "saldo_acumulado": 15000.0,
+      "receitas_previstas": 0,
+      "despesas_previstas": 0,
+      "saldo_previsto": 15000.0,
+      "despesas_por_categoria": {
+        "Aluguel": 0,
+        "Salários": 0,
+        "Internet": 0,
+        "Marketing": 0,
+        "Energia": 0,
+        "Água": 0,
+        "Impostos": 0,
+        "Outros": 0,
+        "Manutenção": 0
+      }
+    },
+    "6": {
+      "receitas": 0,
+      "despesas": 0,
+      "resultado": 0,
+      "saldo_acumulado": 15000.0,
+      "receitas_previstas": 0,
+      "despesas_previstas": 0,
+      "saldo_previsto": 15000.0,
+      "despesas_por_categoria": {
+        "Aluguel": 0,
+        "Salários": 0,
+        "Internet": 0,
+        "Marketing": 0,
+        "Energia": 0,
+        "Água": 0,
+        "Impostos": 0,
+        "Outros": 0,
+        "Manutenção": 0
+      }
+    },
+    "7": {
+      "receitas": 13180.0,
+      "despesas": 13132.66,
+      "resultado": 47.34,
+      "saldo_acumulado": 15047.34,
+      "receitas_previstas": 13180.0,
+      "despesas_previstas": 13132.66,
+      "saldo_previsto": 15047.34,
+      "despesas_por_categoria": {
+        "Aluguel": 3800,
+        "Salários": 6300,
+        "Internet": 199.9,
+        "Marketing": 848,
+        "Energia": 821.42,
+        "Água": 238.29,
+        "Impostos": 688.87,
+        "Outros": 236.18,
+        "Manutenção": 0
+      }
+    },
+    "8": {
+      "receitas": 14091.0,
+      "despesas": 13656.07,
+      "resultado": 434.93,
+      "saldo_acumulado": 15482.27,
+      "receitas_previstas": 14091.0,
+      "despesas_previstas": 13656.07,
+      "saldo_previsto": 15482.27,
+      "despesas_por_categoria": {
+        "Aluguel": 3800,
+        "Salários": 6300,
+        "Internet": 199.9,
+        "Marketing": 879,
+        "Energia": 771.23,
+        "Água": 227.21,
+        "Impostos": 702.38,
+        "Outros": 167.35,
+        "Manutenção": 609
+      }
+    },
+    "9": {
+      "receitas": 13721.0,
+      "despesas": 13418.8,
+      "resultado": 302.2,
+      "saldo_acumulado": 15784.47,
+      "receitas_previstas": 13721.0,
+      "despesas_previstas": 13418.8,
+      "saldo_previsto": 15784.47,
+      "despesas_por_categoria": {
+        "Aluguel": 3800,
+        "Salários": 6300,
+        "Internet": 199.9,
+        "Marketing": 752,
+        "Energia": 892.32,
+        "Água": 211.3,
+        "Impostos": 790.34,
+        "Outros": 472.94,
+        "Manutenção": 0
+      }
+    },
+    "10": {
+      "receitas": 13280.0,
+      "despesas": 13767.2,
+      "resultado": -487.2,
+      "saldo_acumulado": 15297.27,
+      "receitas_previstas": 13510.0,
+      "despesas_previstas": 13767.2,
+      "saldo_previsto": 15527.27,
+      "despesas_por_categoria": {
+        "Aluguel": 3800,
+        "Salários": 6300,
+        "Internet": 199.9,
+        "Marketing": 1012,
+        "Energia": 784.34,
+        "Água": 170.29,
+        "Impostos": 776.92,
+        "Outros": 153.75,
+        "Manutenção": 570
+      }
+    },
+    "11": {
+      "receitas": 13310.0,
+      "despesas": 13362.74,
+      "resultado": -52.74,
+      "saldo_acumulado": 15244.53,
+      "receitas_previstas": 13620.0,
+      "despesas_previstas": 13803.74,
+      "saldo_previsto": 15343.53,
+      "despesas_por_categoria": {
+        "Aluguel": 3800,
+        "Salários": 6300,
+        "Internet": 199.9,
+        "Marketing": 819,
+        "Energia": 743.61,
+        "Água": 208.08,
+        "Impostos": 898.79,
+        "Outros": 393.36,
+        "Manutenção": 0
+      }
+    },
+    "12": {
+      "receitas": 11398.0,
+      "despesas": 10311,
+      "resultado": 1087.0,
+      "saldo_acumulado": 16331.53,
+      "receitas_previstas": 13257.0,
+      "despesas_previstas": 14621.73,
+      "saldo_previsto": 13978.8,
+      "despesas_por_categoria": {
+        "Aluguel": 3800,
+        "Salários": 6300,
+        "Internet": 0,
+        "Marketing": 0,
+        "Energia": 0,
+        "Água": 0,
+        "Impostos": 0,
+        "Outros": 211,
+        "Manutenção": 0
+      }
+    }
+  },
+  "saldo_atual": 16331.53,
+  "a_pagar_7_dias": 2505.45,
+  "em_atraso": 441,
+  "total_a_pagar": 4751.73,
+  "total_a_receber": 2399.0
+}
