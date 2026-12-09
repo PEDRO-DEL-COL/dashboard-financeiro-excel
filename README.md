@@ -29,11 +29,11 @@ Pequenos negócios controlam as contas num caderno ou numa planilha solta. Não 
 
 ## Resultado
 Baixe sem instalar nada:
-- [`exemplos/Controle_Financeiro_DEMO.xlsx`](exemplos/Controle_Financeiro_DEMO.xlsx): com ~120 lançamentos fictícios de 6 meses.
+- [`exemplos/Controle_Financeiro_DEMO.xlsx`](exemplos/Controle_Financeiro_DEMO.xlsx): com ~250 lançamentos fictícios de janeiro a dezembro de 2026.
 - [`exemplos/Controle_Financeiro_MODELO.xlsx`](exemplos/Controle_Financeiro_MODELO.xlsx): vazia, pronta para usar (nenhum dado fictício).
 
-<!-- ![Dashboard](docs/img/dashboard.png) -->
-<!-- ![Fluxo de caixa](docs/img/fluxo.png) -->
+![Dashboard](docs/img/dashboard.png)
+![Fluxo de caixa](docs/img/fluxo.png)
 <!-- ![Lançamentos](docs/img/lancamentos.png) -->
 
 | Aba | Conteúdo |
@@ -42,8 +42,8 @@ Baixe sem instalar nada:
 | `Config` | Empresa, mês/ano de referência, saldo inicial e listas (categorias, contas) como intervalos nomeados |
 | `Lançamentos` | Tabela `tbLanc`: validações, categoria dependente do Tipo, `Valor com sinal` e `Situação` automáticos |
 | `Contas_a_Pagar_Receber` | Pendentes por vencimento, totais a pagar/receber e atrasados |
-| `Fluxo_de_Caixa` | Categorias x Jan..Dez: realizado (pago, por data de pagamento) e previsto (inclui pendentes por vencimento) |
-| `Dashboard` | Seletor de mês, cards (Receitas, Despesas, Resultado, Saldo atual, A pagar em 7 dias, Em atraso) e gráficos |
+| `Fluxo_de_Caixa` | Categorias x Jan..Dez: realizado (pago, por data de pagamento) e previsto (inclui pendentes por vencimento). Há 2 linhas livres por bloco, em cinza claro ("linha livre para nova categoria"): uma categoria nova cadastrada na Config aparece ali sozinha |
+| `Dashboard` | Seletor de mês, cards (Receitas, Despesas, Resultado, Saldo atual, A pagar em 7 dias, Em atraso) e gráficos (o de categorias mostra só as com valor no mês: top 8 + "Demais") |
 
 Decisões de projeto:
 - Fórmulas só com `SUMIFS`, `COUNTIFS`, `INDEX`, `MATCH`, `SMALL`: funcionam em qualquer versão do Excel (sem `FILTER`/`XLOOKUP`). A lista de pendentes é ordenada por uma coluna auxiliar oculta (`Chave de ordem`).

@@ -35,7 +35,7 @@ LANC_LINHA_CAB = 4        # linha do cabeçalho da tabela
 LANC_LINHA_INI = 5        # primeira linha de dados
 LANC_LINHA_FIM_VALID = 2004   # validações e formatação condicional vão até aqui
 
-CATEGORIAS_FOLGA = 3      # linhas livres para o usuário criar categorias novas
+CATEGORIAS_FOLGA = 2      # linhas livres para o usuário criar categorias novas
 CONTAS_LISTA = 100        # linhas da lista de pendentes
 
 

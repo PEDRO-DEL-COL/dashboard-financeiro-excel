@@ -21,12 +21,12 @@ CHAVE = f"{T}[Chave de ordem]"
 COLUNAS = [
     ("A", "Nº", None, 6),
     ("B", "Vencimento", "Vencimento", 14),
-    ("C", "Descrição", "Descrição", 44),
-    ("D", "Tipo", "Tipo", 11),
+    ("C", "Descrição", "Descrição", 54),
+    ("D", "Tipo", "Tipo", 13),
     ("E", "Categoria", "Categoria", 20),
     ("F", "Conta", "Conta", 16),
-    ("G", "Valor", "Valor", 15),
-    ("H", "Dias p/ vencer", None, 14),
+    ("G", "Valor", "Valor", 17),
+    ("H", "Dias p/ vencer", None, 17),
     ("I", "Situação", "Situação", 18),
 ]
 

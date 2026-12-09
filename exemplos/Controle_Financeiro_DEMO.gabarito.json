@@ -2,126 +2,6 @@
   "hoje": "2026-12-08",
   "meses": {
     "1": {
-      "receitas": 0,
-      "despesas": 0,
-      "resultado": 0,
-      "saldo_acumulado": 15000.0,
-      "receitas_previstas": 0,
-      "despesas_previstas": 0,
-      "saldo_previsto": 15000.0,
-      "despesas_por_categoria": {
-        "Aluguel": 0,
-        "Salários": 0,
-        "Internet": 0,
-        "Marketing": 0,
-        "Energia": 0,
-        "Água": 0,
-        "Impostos": 0,
-        "Outros": 0,
-        "Manutenção": 0
-      }
-    },
-    "2": {
-      "receitas": 0,
-      "despesas": 0,
-      "resultado": 0,
-      "saldo_acumulado": 15000.0,
-      "receitas_previstas": 0,
-      "despesas_previstas": 0,
-      "saldo_previsto": 15000.0,
-      "despesas_por_categoria": {
-        "Aluguel": 0,
-        "Salários": 0,
-        "Internet": 0,
-        "Marketing": 0,
-        "Energia": 0,
-        "Água": 0,
-        "Impostos": 0,
-        "Outros": 0,
-        "Manutenção": 0
-      }
-    },
-    "3": {
-      "receitas": 0,
-      "despesas": 0,
-      "resultado": 0,
-      "saldo_acumulado": 15000.0,
-      "receitas_previstas": 0,
-      "despesas_previstas": 0,
-      "saldo_previsto": 15000.0,
-      "despesas_por_categoria": {
-        "Aluguel": 0,
-        "Salários": 0,
-        "Internet": 0,
-        "Marketing": 0,
-        "Energia": 0,
-        "Água": 0,
-        "Impostos": 0,
-        "Outros": 0,
-        "Manutenção": 0
-      }
-    },
-    "4": {
-      "receitas": 0,
-      "despesas": 0,
-      "resultado": 0,
-      "saldo_acumulado": 15000.0,
-      "receitas_previstas": 0,
-      "despesas_previstas": 0,
-      "saldo_previsto": 15000.0,
-      "despesas_por_categoria": {
-        "Aluguel": 0,
-        "Salários": 0,
-        "Internet": 0,
-        "Marketing": 0,
-        "Energia": 0,
-        "Água": 0,
-        "Impostos": 0,
-        "Outros": 0,
-        "Manutenção": 0
-      }
-    },
-    "5": {
-      "receitas": 0,
-      "despesas": 0,
-      "resultado": 0,
-      "saldo_acumulado": 15000.0,
-      "receitas_previstas": 0,
-      "despesas_previstas": 0,
-      "saldo_previsto": 15000.0,
-      "despesas_por_categoria": {
-        "Aluguel": 0,
-        "Salários": 0,
-        "Internet": 0,
-        "Marketing": 0,
-        "Energia": 0,
-        "Água": 0,
-        "Impostos": 0,
-        "Outros": 0,
-        "Manutenção": 0
-      }
-    },
-    "6": {
-      "receitas": 0,
-      "despesas": 0,
-      "resultado": 0,
-      "saldo_acumulado": 15000.0,
-      "receitas_previstas": 0,
-      "despesas_previstas": 0,
-      "saldo_previsto": 15000.0,
-      "despesas_por_categoria": {
-        "Aluguel": 0,
-        "Salários": 0,
-        "Internet": 0,
-        "Marketing": 0,
-        "Energia": 0,
-        "Água": 0,
-        "Impostos": 0,
-        "Outros": 0,
-        "Manutenção": 0
-      }
-    },
-    "7": {
       "receitas": 13180.0,
       "despesas": 13132.66,
       "resultado": 47.34,
@@ -141,7 +21,7 @@
         "Manutenção": 0
       }
     },
-    "8": {
+    "2": {
       "receitas": 14091.0,
       "despesas": 13656.07,
       "resultado": 434.93,
@@ -161,7 +41,7 @@
         "Manutenção": 609
       }
     },
-    "9": {
+    "3": {
       "receitas": 13721.0,
       "despesas": 13418.8,
       "resultado": 302.2,
@@ -181,14 +61,14 @@
         "Manutenção": 0
       }
     },
-    "10": {
+    "4": {
       "receitas": 13280.0,
       "despesas": 13767.2,
       "resultado": -487.2,
       "saldo_acumulado": 15297.27,
-      "receitas_previstas": 13510.0,
+      "receitas_previstas": 13280.0,
       "despesas_previstas": 13767.2,
-      "saldo_previsto": 15527.27,
+      "saldo_previsto": 15297.27,
       "despesas_por_categoria": {
         "Aluguel": 3800,
         "Salários": 6300,
@@ -201,14 +81,14 @@
         "Manutenção": 570
       }
     },
-    "11": {
+    "5": {
       "receitas": 13310.0,
-      "despesas": 13362.74,
-      "resultado": -52.74,
-      "saldo_acumulado": 15244.53,
-      "receitas_previstas": 13620.0,
-      "despesas_previstas": 13803.74,
-      "saldo_previsto": 15343.53,
+      "despesas": 13353.74,
+      "resultado": -43.74,
+      "saldo_acumulado": 15253.53,
+      "receitas_previstas": 13310.0,
+      "despesas_previstas": 13353.74,
+      "saldo_previsto": 15253.53,
       "despesas_por_categoria": {
         "Aluguel": 3800,
         "Salários": 6300,
@@ -217,18 +97,138 @@
         "Energia": 743.61,
         "Água": 208.08,
         "Impostos": 898.79,
-        "Outros": 393.36,
+        "Outros": 384.36,
+        "Manutenção": 0
+      }
+    },
+    "6": {
+      "receitas": 13079.0,
+      "despesas": 13369.21,
+      "resultado": -290.21,
+      "saldo_acumulado": 14963.32,
+      "receitas_previstas": 13079.0,
+      "despesas_previstas": 13369.21,
+      "saldo_previsto": 14963.32,
+      "despesas_por_categoria": {
+        "Aluguel": 3800,
+        "Salários": 6300,
+        "Internet": 199.9,
+        "Marketing": 599,
+        "Energia": 738.32,
+        "Água": 242.67,
+        "Impostos": 757.76,
+        "Outros": 271.56,
+        "Manutenção": 460
+      }
+    },
+    "7": {
+      "receitas": 13164.0,
+      "despesas": 12916.48,
+      "resultado": 247.52,
+      "saldo_acumulado": 15210.84,
+      "receitas_previstas": 13164.0,
+      "despesas_previstas": 12916.48,
+      "saldo_previsto": 15210.84,
+      "despesas_por_categoria": {
+        "Aluguel": 3800,
+        "Salários": 6300,
+        "Internet": 199.9,
+        "Marketing": 668,
+        "Energia": 777.54,
+        "Água": 189.24,
+        "Impostos": 650.54,
+        "Outros": 331.26,
+        "Manutenção": 0
+      }
+    },
+    "8": {
+      "receitas": 13978.0,
+      "despesas": 13723.12,
+      "resultado": 254.88,
+      "saldo_acumulado": 15465.72,
+      "receitas_previstas": 13978.0,
+      "despesas_previstas": 13723.12,
+      "saldo_previsto": 15465.72,
+      "despesas_por_categoria": {
+        "Aluguel": 3800,
+        "Salários": 6300,
+        "Internet": 199.9,
+        "Marketing": 1092,
+        "Energia": 842.05,
+        "Água": 206.34,
+        "Impostos": 659.94,
+        "Outros": 158.89,
+        "Manutenção": 464
+      }
+    },
+    "9": {
+      "receitas": 13930.0,
+      "despesas": 13712.06,
+      "resultado": 217.94,
+      "saldo_acumulado": 15683.66,
+      "receitas_previstas": 13930.0,
+      "despesas_previstas": 13712.06,
+      "saldo_previsto": 15683.66,
+      "despesas_por_categoria": {
+        "Aluguel": 3800,
+        "Salários": 6300,
+        "Internet": 199.9,
+        "Marketing": 1041,
+        "Energia": 891.02,
+        "Água": 195.65,
+        "Impostos": 816.97,
+        "Outros": 467.52,
+        "Manutenção": 0
+      }
+    },
+    "10": {
+      "receitas": 13424.0,
+      "despesas": 13362.86,
+      "resultado": 61.14,
+      "saldo_acumulado": 15744.8,
+      "receitas_previstas": 13654.0,
+      "despesas_previstas": 13362.86,
+      "saldo_previsto": 15974.8,
+      "despesas_por_categoria": {
+        "Aluguel": 3800,
+        "Salários": 6300,
+        "Internet": 199.9,
+        "Marketing": 614,
+        "Energia": 857.9,
+        "Água": 233.51,
+        "Impostos": 886.26,
+        "Outros": 145.29,
+        "Manutenção": 326
+      }
+    },
+    "11": {
+      "receitas": 12877.0,
+      "despesas": 13206.24,
+      "resultado": -329.24,
+      "saldo_acumulado": 15415.56,
+      "receitas_previstas": 13187.0,
+      "despesas_previstas": 13511.24,
+      "saldo_previsto": 15650.56,
+      "despesas_por_categoria": {
+        "Aluguel": 3800,
+        "Salários": 6300,
+        "Internet": 199.9,
+        "Marketing": 754,
+        "Energia": 891.54,
+        "Água": 186.14,
+        "Impostos": 689.8,
+        "Outros": 384.86,
         "Manutenção": 0
       }
     },
     "12": {
-      "receitas": 11398.0,
-      "despesas": 10311,
-      "resultado": 1087.0,
-      "saldo_acumulado": 16331.53,
-      "receitas_previstas": 13257.0,
-      "despesas_previstas": 14621.73,
-      "saldo_previsto": 13978.8,
+      "receitas": 12628.0,
+      "despesas": 10256,
+      "resultado": 2372.0,
+      "saldo_acumulado": 17787.56,
+      "receitas_previstas": 14723.0,
+      "despesas_previstas": 14663.75,
+      "saldo_previsto": 15709.81,
       "despesas_por_categoria": {
         "Aluguel": 3800,
         "Salários": 6300,
@@ -237,14 +237,14 @@
         "Energia": 0,
         "Água": 0,
         "Impostos": 0,
-        "Outros": 211,
+        "Outros": 156,
         "Manutenção": 0
       }
     }
   },
-  "saldo_atual": 16331.53,
-  "a_pagar_7_dias": 2505.45,
-  "em_atraso": 441,
-  "total_a_pagar": 4751.73,
-  "total_a_receber": 2399.0
+  "saldo_atual": 17787.56,
+  "a_pagar_7_dias": 2711.98,
+  "em_atraso": 305,
+  "total_a_pagar": 4712.75,
+  "total_a_receber": 2635.0
 }

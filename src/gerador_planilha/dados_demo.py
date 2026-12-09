@@ -1,4 +1,4 @@
-"""Lançamentos fictícios do Studio Bem Estar (~120 linhas, 6 meses). Determinístico (Faker pt_BR, seed 42)."""
+"""Lançamentos fictícios do Studio Bem Estar (janeiro até o mês de `--hoje`, ~20 linhas por mês). Determinístico (Faker pt_BR, seed 42)."""
 from __future__ import annotations
 
 import calendar
@@ -14,8 +14,8 @@ PLANOS = [("Plano 2x por semana", 22, 230.00), ("Plano 3x por semana", 12, 310.0
 
 
 def meses_demo(hoje: date) -> list[int]:
-    """Os 6 meses que terminam no mês de `hoje` (limitados ao mesmo ano)."""
-    return list(range(max(1, hoje.month - 5), hoje.month + 1))
+    """Todos os meses do ano, de janeiro até o mês de `hoje`."""
+    return list(range(1, hoje.month + 1))
 
 
 def mes_padrao(hoje: date) -> date:

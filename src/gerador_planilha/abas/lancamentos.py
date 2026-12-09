@@ -87,7 +87,11 @@ def criar(wb: Workbook, lay: Layout, lancamentos: Iterable[Mapping]) -> int:
             ws.cell(row=linha, column=COLUNAS.index(nome) + 1).number_format = E.FMT_DATA
         for nome in ("Valor", "Valor com sinal"):
             ws.cell(row=linha, column=COLUNAS.index(nome) + 1).number_format = E.FMT_MOEDA
-        ws.cell(row=linha, column=COLUNAS.index("Situação") + 1).alignment = E.CENTRO
+        for nome in ("Tipo", "Status", "Situação", "Data competência", "Vencimento", "Data pagamento"):
+            ws.cell(row=linha, column=COLUNAS.index(nome) + 1).alignment = E.CENTRO
+        ws.cell(row=linha, column=COLUNAS.index("Descrição") + 1).alignment = E.Alignment(indent=1, vertical="center")
+        for nome in ("Valor", "Valor com sinal"):
+            ws.cell(row=linha, column=COLUNAS.index(nome) + 1).alignment = E.Alignment(horizontal="right", indent=1, vertical="center")
         ws.cell(row=linha, column=COLUNAS.index("Chave de ordem") + 1).number_format = "0.00000"
 
     # --- Tabela do Excel ---
@@ -143,7 +147,7 @@ def criar(wb: Workbook, lay: Layout, lancamentos: Iterable[Mapping]) -> int:
                               fill=PatternFill(start_color=cor_f, end_color=cor_f, fill_type="solid")))
 
     # --- Aparência ---
-    larguras = [16, 13, 36, 11, 20, 16, 14, 12, 15, 16, 18, 14]
+    larguras = [23, 17, 52, 13, 22, 18, 16, 14, 21, 22, 20, 14]
     for i, w in enumerate(larguras, start=1):
         ws.column_dimensions[letra(i)].width = w
     ws.column_dimensions[letra(len(COLUNAS))].hidden = True   # chave de ordem (apoio)

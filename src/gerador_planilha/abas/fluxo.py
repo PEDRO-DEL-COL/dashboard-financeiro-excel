@@ -2,6 +2,10 @@
 from __future__ import annotations
 
 from openpyxl import Workbook
+from openpyxl.formatting.rule import Rule
+from openpyxl.styles import Font
+from openpyxl.styles.differential import DifferentialStyle
+from openpyxl.styles.numbers import NumberFormat
 
 from gerador_planilha import estilos as E
 from gerador_planilha.modelo import ABA_CONFIG, ABA_FLUXO, MESES_ABREV, NOME_TABELA, Layout, letra
@@ -92,6 +96,11 @@ def criar(wb: Workbook, lay: Layout) -> None:
             linha_valores(r, ws.cell(row=r, column=1).value,
                           lambda col, r=r: f'=IF($A{r}="","",{soma_pago(col, tipo, f"$A{r}")})')
             ws.cell(row=r, column=ct).value = f'=IF($A{r}="","",SUM({cols[0]}{r}:{cols[-1]}{r}))'
+        # linhas livres (categoria ainda não cadastrada na Config): texto discreto, só por formatação condicional
+        livre = DifferentialStyle(font=Font(color="BFBFBF", italic=True, size=9),
+                                  numFmt=NumberFormat(numFmtId=170, formatCode=';;;"(linha livre para nova categoria)"'))
+        ws.conditional_formatting.add(f"A{ini}:A{outras - 1}", Rule(type="expression", dxf=livre,
+                                                                    formula=[f'$A{ini}=""']))
         linha_valores(outras, "Outras (categoria fora da lista)",
                       lambda col: f"={col}{total}-SUM({col}{ini}:{col}{outras - 1})")
         ws.cell(row=outras, column=1).font = E.fonte(10, cor=E.CINZA_MEDIO, italico=True)

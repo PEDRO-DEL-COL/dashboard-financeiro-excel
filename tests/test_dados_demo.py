@@ -12,8 +12,8 @@ HOJE = date(2026, 12, 8)
 def test_volume_e_determinismo():
     a = dados_demo.gerar(HOJE)
     assert a == dados_demo.gerar(HOJE)
-    assert 110 <= len(a) <= 135
-    assert {m.month for m in (r["Data competência"] for r in a)} == {7, 8, 9, 10, 11, 12}
+    assert 220 <= len(a) <= 290
+    assert {m.month for m in (r["Data competência"] for r in a)} == set(range(1, 13))
 
 
 def test_categorias_e_regras():

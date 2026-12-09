@@ -33,6 +33,8 @@ AVISOS = [
     "A aba Lançamentos não é protegida, porque o Excel não deixa a tabela crescer em planilha protegida.",
     "Todos os valores são calculados pelo próprio Excel ao abrir. Se aparecer a barra amarela, clique em "
     "Habilitar Edição.",
+    "Em Fluxo_de_Caixa, as linhas em cinza claro \"(linha livre para nova categoria)\" são reservas: ao criar uma "
+    "categoria na Config, ela ocupa a próxima linha livre e entra nos totais e no Dashboard.",
     "A situação (Atrasado, Vence em 7 dias) usa a data de hoje do seu computador.",
 ]
 

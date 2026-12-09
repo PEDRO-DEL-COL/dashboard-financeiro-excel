@@ -3,6 +3,12 @@ from __future__ import annotations
 
 from openpyxl import Workbook
 from openpyxl.chart import BarChart, LineChart, Reference, Series
+from openpyxl.chart.label import DataLabelList
+from openpyxl.chart.layout import Layout as LayoutGrafico, ManualLayout
+from openpyxl.chart.shapes import GraphicalProperties
+from openpyxl.chart.text import RichText
+from openpyxl.drawing.line import LineProperties
+from openpyxl.drawing.text import CharacterProperties, Paragraph, ParagraphProperties
 from openpyxl.styles import Protection
 from openpyxl.worksheet.datavalidation import DataValidation
 
@@ -12,6 +18,7 @@ from gerador_planilha.modelo import ABA_DASH, ABA_FLUXO, MESES, NOME_TABELA, Lay
 T = NOME_TABELA
 CARDS_COL = [("B", "C"), ("D", "E"), ("F", "G"), ("H", "I"), ("J", "K"), ("L", "M")]
 LINHA_APOIO = 41
+FMT_ROTULO = '"R$" #,##0;;;'     # zero/vazio não aparece no rótulo das barras
 
 
 def _idx(lay: Layout, linha: int) -> str:
@@ -38,6 +45,12 @@ def cards(lay: Layout) -> list[tuple[str, str, str]]:
         ("A pagar (7 dias)", a_pagar, f'{n_pagar}&" conta(s) a vencer"'),
         ("Em atraso", atraso, f'{n_atraso}&" conta(s) vencida(s)"'),
     ]
+
+
+def _texto(tamanho: int, cor: str) -> RichText:
+    """Propriedades de texto (tamanho em centésimos de ponto) para eixos, legendas e rótulos."""
+    return RichText(p=[Paragraph(pPr=ParagraphProperties(defRPr=CharacterProperties(sz=tamanho, solidFill=cor)),
+                                 endParaRPr=CharacterProperties(sz=tamanho))])
 
 
 def criar(wb: Workbook, lay: Layout, mes_inicial: str) -> None:
@@ -91,18 +104,44 @@ def criar(wb: Workbook, lay: Layout, mes_inicial: str) -> None:
     ws.row_dimensions[6].height = 30
 
     # ---- dados de apoio do gráfico de categorias (mês selecionado) ----
-    ws[f"B{LINHA_APOIO - 1}"] = "Dados de apoio dos gráficos (despesas por categoria do mês selecionado)"
+    # Colunas B:D = valor de cada categoria do Fluxo no mês (D = chave de ordenação sem empates).
+    # Colunas F:G = ranking (top 8 + "Demais") que alimenta o gráfico: só categorias com valor no mês.
+    ws[f"B{LINHA_APOIO - 1}"] = "Apoio do gráfico de categorias (não edite)"
     ws[f"B{LINHA_APOIO - 1}"].font = E.fonte(10, True, E.CINZA_MEDIO)
     ini = LINHA_APOIO
     linhas = list(range(lay.f_desp_ini, lay.f_desp_outras + 1))
     for k, r_fluxo in enumerate(linhas):
         r = ini + k
-        ws[f"B{r}"] = f"={ABA_FLUXO}!$A${r_fluxo}"
+        ws[f"B{r}"] = f'=IF({ABA_FLUXO}!$A${r_fluxo}="","",{ABA_FLUXO}!$A${r_fluxo})'
         ws[f"C{r}"] = f'=IF(B{r}="",0,{_idx(lay, r_fluxo)})'
         ws[f"C{r}"].number_format = E.FMT_MOEDA
-        for c in ("B", "C"):
+        ws[f"D{r}"] = f'=IF(C{r}>0,C{r}-ROW()/1000000,"")'
+        ws[f"D{r}"].number_format = "0.000000"
+        for c in ("B", "C", "D"):
             ws[f"{c}{r}"].font = E.fonte(9, cor=E.CINZA_MEDIO)
-    fim = ini + len(linhas) - 1
+    fim_l = ini + len(linhas) - 1
+    faixa_b, faixa_c, faixa_d = (f"$B${ini}:$B${fim_l}", f"$C${ini}:$C${fim_l}", f"$D${ini}:$D${fim_l}")
+    ws[f"F{ini - 1}"] = "Categoria"
+    ws[f"G{ini - 1}"] = "Valor"
+    for c in ("F", "G"):
+        ws[f"{c}{ini - 1}"].font = E.fonte(9, True, E.CINZA_MEDIO)
+    n_top = 8
+    for k in range(1, n_top + 2):
+        r = ini + k - 1
+        n_ok = f"MIN(COUNT({faixa_d}),{n_top})"
+        resto = f"ROUND({_idx(lay, lay.f_desp_total)}-SUM($G${ini}:$G${r - 1}),2)" if k > 1 else             f"ROUND({_idx(lay, lay.f_desp_total)},2)"
+        if k <= n_top:
+            ws[f"F{r}"] = (f'=IF({k}<={n_ok},INDEX({faixa_b},MATCH(LARGE({faixa_d},{k}),{faixa_d},0)),'
+                           f'IF(AND({k}={n_ok}+1,{resto}>0),"Demais",""))')
+            ws[f"G{r}"] = (f'=IF({k}<={n_ok},INDEX({faixa_c},MATCH(LARGE({faixa_d},{k}),{faixa_d},0)),'
+                           f'IF(F{r}="Demais",{resto},""))')
+        else:   # 9ª linha: só "Demais" (quando há mais de 8 categorias com valor)
+            ws[f"F{r}"] = f'=IF(AND({n_ok}={n_top},{resto}>0),"Demais","")'
+            ws[f"G{r}"] = f'=IF(F{r}="Demais",{resto},"")'
+        ws[f"G{r}"].number_format = FMT_ROTULO
+        for c in ("F", "G"):
+            ws[f"{c}{r}"].font = E.fonte(9, cor=E.CINZA_MEDIO)
+    fim = ini + n_top
 
     # ---- gráficos ----
     cats_meses = Reference(wb[ABA_FLUXO], min_col=2, max_col=13, min_row=lay.f_linha_cab)
@@ -132,15 +171,22 @@ def criar(wb: Workbook, lay: Layout, mes_inicial: str) -> None:
     g2 = BarChart()
     g2.type = "bar"
     g2.title = "Despesas por categoria (mês selecionado)"
-    s2 = Series(Reference(ws, min_col=3, min_row=ini, max_row=fim), title="Despesas")
+    s2 = Series(Reference(ws, min_col=7, min_row=ini, max_row=fim), title="Despesas")
     s2.graphicalProperties.solidFill = cor
     s2.graphicalProperties.line.solidFill = cor
     g2.series.append(s2)
-    g2.set_categories(Reference(ws, min_col=2, min_row=ini, max_row=fim))
-    g2.y_axis.number_format = "#,##0"
-    g2.x_axis.scaling.orientation = "maxMin"     # primeira categoria no topo
-    g2.y_axis.crosses = "max"                    # eixo de valores embaixo (categorias invertidas)
+    g2.set_categories(Reference(ws, min_col=6, min_row=ini, max_row=fim))
+    g2.x_axis.scaling.orientation = "maxMin"     # maior categoria no topo
+    g2.y_axis.delete = True                      # valores aparecem nos rótulos das barras
     g2.legend = None
+    g2.gapWidth = 60
+    s2.dLbls = DataLabelList()
+    s2.dLbls.showVal = True
+    for atr in ("showSerName", "showCatName", "showLegendKey", "showPercent"):
+        setattr(s2.dLbls, atr, False)
+    s2.dLbls.numFmt = FMT_ROTULO
+    s2.dLbls.position = "outEnd"
+    s2.dLbls.txPr = _texto(900, E.CINZA_ESCURO)
 
     g3 = LineChart()
     g3.title = "Saldo acumulado (realizado e previsto)"
@@ -152,8 +198,30 @@ def criar(wb: Workbook, lay: Layout, mes_inicial: str) -> None:
 
     for g in (g1, g2, g3):
         g.x_axis.delete = False
-        g.y_axis.delete = False
+        g.y_axis.delete = g is g2
         g.height = 7.6
+        g.title.overlay = False
+        g.title.tx.rich.p[0].pPr = ParagraphProperties(defRPr=CharacterProperties(sz=1200, b=True, solidFill=E.CINZA_ESCURO))
+        for run in g.title.tx.rich.p[0].r:
+            run.rPr = CharacterProperties(sz=1200, b=True, solidFill=E.CINZA_ESCURO)
+        if g.legend is not None:
+            g.legend.position = "t"
+            g.legend.overlay = False
+            g.legend.txPr = _texto(900, E.CINZA_MEDIO)
+        # grade horizontal fina e clara; sem grade vertical; eixos discretos
+        g.x_axis.majorGridlines = None
+        g.y_axis.majorGridlines.spPr = GraphicalProperties(ln=LineProperties(solidFill="E7E6E6", w=6350))             if g.y_axis.majorGridlines is not None else None
+        if g is g2:
+            g.y_axis.majorGridlines = None
+        g.x_axis.spPr = GraphicalProperties(ln=LineProperties(solidFill="BFBFBF", w=9525))
+        g.y_axis.spPr = GraphicalProperties(ln=LineProperties(noFill=True))
+        g.x_axis.txPr = _texto(900, E.CINZA_MEDIO)
+        g.y_axis.txPr = _texto(900, E.CINZA_MEDIO)
+        g.x_axis.majorTickMark = "none"
+        g.y_axis.majorTickMark = "none"
+        g.plot_area.layout = LayoutGrafico(manualLayout=ManualLayout(
+            layoutTarget="inner", xMode="edge", yMode="edge",
+            x=0.20 if g is g2 else 0.10, y=0.24, w=0.58 if g is g2 else 0.86, h=0.58 if g is not g2 else 0.68))
     g1.width = g2.width = 14.4
     g3.width = 28.9
     ws.add_chart(g1, "B9")

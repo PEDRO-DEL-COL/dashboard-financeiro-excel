@@ -133,7 +133,7 @@ def test_demo_com_dados(saida):
     ws = load_workbook(saida / "Controle_Financeiro_DEMO.xlsx")["Lançamentos"]
     ref = ws.tables["tbLanc"].ref
     ultima = int(ref.split(":")[1][1:])
-    assert 110 <= ultima - 4 <= 135
+    assert 220 <= ultima - 4 <= 290
 
 
 def test_arquivos_deterministicos(cfg, tmp_path, saida):

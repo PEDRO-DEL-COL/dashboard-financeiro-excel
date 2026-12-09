@@ -10,7 +10,7 @@ from gerador_planilha.modelo import COLUNAS
 
 FUNCOES_PERMITIDAS = {
     "SUMIFS", "COUNTIFS", "COUNTA", "COUNT", "SUM", "IF", "IFERROR", "AND", "OR", "INDEX", "MATCH", "SMALL",
-    "ROWS", "ROW", "TODAY", "DATE", "YEAR", "MONTH", "MAX", "OFFSET", "INDIRECT",
+    "ROWS", "ROW", "TODAY", "DATE", "YEAR", "MONTH", "MAX", "MIN", "LARGE", "ROUND", "OFFSET", "INDIRECT",
 }
 PROIBIDAS = ["SOMASES", "SOMA(", "HOJE(", "SE(", "PROCV", "CONT.SES", "_xlfn", "_xlws", "FILTER(", "XLOOKUP("]
 
