@@ -18,6 +18,7 @@ from gerador_planilha.modelo import ABA_DASH, ABA_FLUXO, MESES, NOME_TABELA, Lay
 T = NOME_TABELA
 CARDS_COL = [("B", "C"), ("D", "E"), ("F", "G"), ("H", "I"), ("J", "K"), ("L", "M")]
 LINHA_APOIO = 41
+COR_APOIO = "FFFFFF"   # dados de apoio do gráfico: fonte da cor do fundo (ficam invisíveis, as fórmulas seguem)
 FMT_ROTULO = '"R$" #,##0;;;'     # zero/vazio não aparece no rótulo das barras
 
 
@@ -107,7 +108,7 @@ def criar(wb: Workbook, lay: Layout, mes_inicial: str) -> None:
     # Colunas B:D = valor de cada categoria do Fluxo no mês (D = chave de ordenação sem empates).
     # Colunas F:G = ranking (top 8 + "Demais") que alimenta o gráfico: só categorias com valor no mês.
     ws[f"B{LINHA_APOIO - 1}"] = "Apoio do gráfico de categorias (não edite)"
-    ws[f"B{LINHA_APOIO - 1}"].font = E.fonte(10, True, E.CINZA_MEDIO)
+    ws[f"B{LINHA_APOIO - 1}"].font = E.fonte(8, False, "BFBFBF")
     ini = LINHA_APOIO
     linhas = list(range(lay.f_desp_ini, lay.f_desp_outras + 1))
     for k, r_fluxo in enumerate(linhas):
@@ -118,13 +119,13 @@ def criar(wb: Workbook, lay: Layout, mes_inicial: str) -> None:
         ws[f"D{r}"] = f'=IF(C{r}>0,C{r}-ROW()/1000000,"")'
         ws[f"D{r}"].number_format = "0.000000"
         for c in ("B", "C", "D"):
-            ws[f"{c}{r}"].font = E.fonte(9, cor=E.CINZA_MEDIO)
+            ws[f"{c}{r}"].font = E.fonte(9, cor=COR_APOIO)
     fim_l = ini + len(linhas) - 1
     faixa_b, faixa_c, faixa_d = (f"$B${ini}:$B${fim_l}", f"$C${ini}:$C${fim_l}", f"$D${ini}:$D${fim_l}")
     ws[f"F{ini - 1}"] = "Categoria"
     ws[f"G{ini - 1}"] = "Valor"
     for c in ("F", "G"):
-        ws[f"{c}{ini - 1}"].font = E.fonte(9, True, E.CINZA_MEDIO)
+        ws[f"{c}{ini - 1}"].font = E.fonte(9, True, COR_APOIO)
     n_top = 8
     for k in range(1, n_top + 2):
         r = ini + k - 1
@@ -140,7 +141,7 @@ def criar(wb: Workbook, lay: Layout, mes_inicial: str) -> None:
             ws[f"G{r}"] = f'=IF(F{r}="Demais",{resto},"")'
         ws[f"G{r}"].number_format = FMT_ROTULO
         for c in ("F", "G"):
-            ws[f"{c}{r}"].font = E.fonte(9, cor=E.CINZA_MEDIO)
+            ws[f"{c}{r}"].font = E.fonte(9, cor=COR_APOIO)
     fim = ini + n_top
 
     # ---- gráficos ----
